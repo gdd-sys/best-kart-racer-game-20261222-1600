@@ -1,0 +1,38 @@
+/* Sunset Citrus Grand Prix page shell: the canvas is the game; the page
+   just centres it on a dusk gradient and keeps it crisp at any size. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(255, 159, 28, 0.34), transparent 62%),
+    linear-gradient(180deg, #2c1e3f 0%, #57284a 46%, #274435 100%);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 100%);
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 24px);
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  touch-action: none;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
